@@ -12,7 +12,7 @@ Gesamtstand.
 - **Im Spiel:** Oben steht groß, wer gerade dran ist (plus Runde, Karten und
   seine Gesamtpunkte). Punkte werden über die Zifferntastatur eingetragen,
   danach springt die App automatisch zur nächsten Person.
-- **Zettel:** Tabelle wie auf Papier – 11 Runden mit 3 bis 12 (J/Q/K) Karten,
+- **Zettel:** Tabelle wie auf Papier – 11 Runden mit 3 bis 13 (J/Q/K) Karten,
   eine Spalte pro Spieler, Summenzeile unten. Jeder Eintrag lässt sich per Tipp
   korrigieren, der letzte Eintrag per ↶ zurücknehmen.
 - **Gesamtstand:** jederzeit über „Stand“ (Sheet) und am Ende in der Auswertung
@@ -52,7 +52,7 @@ Vitest, Playwright nur als lokales Prüfskript.
 
 ## Regeln, die die App abbildet
 
-- 11 Runden: 3, 4, 5, 6, 7, 8, 9, 10 Karten, dann 11 (J), 12 (Q), 12 (K).
+- 11 Runden: 3, 4, 5, 6, 7, 8, 9, 10 Karten, dann 11 (J), 12 (Q), 13 (K).
 - Die Punkte werden in Eintragungsreihenfolge gespeichert. Wer in einer Runde
   beginnt, ergibt sich aus der Sitzreihenfolge: Der Starter der nächsten Runde
   ist der Spieler, der in der Runde davor als Zweiter dran war.

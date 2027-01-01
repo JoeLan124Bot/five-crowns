@@ -34,12 +34,12 @@ function game(players: Player[], starterId: string, scores: number[] = []): Game
 }
 
 describe("Rundenfolge", () => {
-  it("hat 11 Runden mit 3 bis 12 (K) Karten", () => {
+  it("hat 11 Runden mit 3 bis 13 (K) Karten", () => {
     expect(TOTAL_ROUNDS).toBe(11);
     expect(CARDS_PER_ROUND[0]).toBe("3");
     expect(CARDS_PER_ROUND[8]).toBe("11 (J)");
     expect(CARDS_PER_ROUND[9]).toBe("12 (Q)");
-    expect(CARDS_PER_ROUND[10]).toBe("12 (K)");
+    expect(CARDS_PER_ROUND[10]).toBe("13 (K)");
   });
 
   it("wechselt den Rundenstart bei zwei Spielern reihum", () => {

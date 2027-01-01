@@ -45,7 +45,7 @@ export default function SummaryView({ game, onBack, onReopen, onNewGame }: Props
         </button>
       </header>
 
-      <p className="text-sm text-stone-500">
+      <p className="text-sm text-stone-900 dark:text-stone-100">
         {played} von {maxEntries} Einträgen · {game.finished ? "Spiel beendet" : "Spiel läuft noch"}
       </p>
 
@@ -74,7 +74,7 @@ export default function SummaryView({ game, onBack, onReopen, onNewGame }: Props
                       </span>
                     )}
                   </p>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-xs text-stone-900 dark:text-stone-100">
                     Platz {index + 1} von {ranked.length}
                   </p>
                 </div>
@@ -92,7 +92,7 @@ export default function SummaryView({ game, onBack, onReopen, onNewGame }: Props
       </section>
 
       <section>
-        <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-stone-500">
+        <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-stone-900 dark:text-stone-100">
           Runden
         </h2>
         <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
@@ -143,7 +143,7 @@ export default function SummaryView({ game, onBack, onReopen, onNewGame }: Props
             </tfoot>
           </table>
         </div>
-        <p className="mt-2 text-xs text-stone-500">
+        <p className="mt-2 text-xs text-stone-900 dark:text-stone-100">
           Niedrigste Gesamtpunktzahl gewinnt. Grün = bester Wert der Runde.
         </p>
       </section>

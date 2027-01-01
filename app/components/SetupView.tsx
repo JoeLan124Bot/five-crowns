@@ -87,14 +87,14 @@ export default function SetupView({
     <div className="space-y-6">
       <header className="pt-2">
         <h1 className="text-3xl font-bold tracking-tight">Five Crowns</h1>
-        <p className="mt-1 text-sm text-stone-500">Punkteblock für unterwegs</p>
+        <p className="mt-1 text-sm text-stone-900 dark:text-stone-100">Punkteblock für unterwegs</p>
       </header>
 
       {hasGame && (
         <div className="flex items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 dark:border-amber-500/40 dark:bg-amber-500/10">
           <div>
             <p className="font-semibold">Laufende Partie</p>
-            <p className="text-sm text-stone-600 dark:text-stone-300">
+            <p className="text-sm text-stone-900 dark:text-stone-100">
               Weitermachen, wo ihr aufgehört habt.
             </p>
           </div>
@@ -110,7 +110,7 @@ export default function SetupView({
 
       <section className="space-y-3">
         <div className="flex items-baseline justify-between">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-stone-500">
+          <h2 className="text-sm font-bold uppercase tracking-wide text-stone-900 dark:text-stone-100">
             Wer spielt mit?
           </h2>
           {players.length > 0 && (
@@ -125,7 +125,7 @@ export default function SetupView({
         </div>
 
         {players.length === 0 && (
-          <p className="text-sm text-stone-500">
+          <p className="text-sm text-stone-900 dark:text-stone-100">
             Noch keine Namen gespeichert. Einmal anlegen – danach sind sie bei jedem
             Spiel vorausgewählt.
           </p>
@@ -202,11 +202,11 @@ export default function SetupView({
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-stone-500">
+        <h2 className="text-sm font-bold uppercase tracking-wide text-stone-900 dark:text-stone-100">
           Wer beginnt?
         </h2>
         {selectedPlayers.length === 0 ? (
-          <p className="text-sm text-stone-500">Erst Spieler auswählen.</p>
+          <p className="text-sm text-stone-900 dark:text-stone-100">Erst Spieler auswählen.</p>
         ) : (
           <div className="grid grid-cols-2 gap-2">
             {selectedPlayers.map((player) => {
@@ -231,7 +231,7 @@ export default function SetupView({
             })}
           </div>
         )}
-        <p className="text-xs text-stone-500">
+        <p className="text-xs text-stone-900 dark:text-stone-100">
           {selectedPlayers.length > 1
             ? `Runde 1 beginnt ${selectedPlayers.find((p) => p.id === effectiveStarterId)?.name ?? "…"}. Danach wechselt der Start jede Runde weiter.`
             : "Mit nur einem Spieler wird jede Runde von derselben Person begonnen."}

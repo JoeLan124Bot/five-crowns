@@ -17,7 +17,7 @@ export type GameState = {
   finished: boolean;
 };
 
-/** Karten pro Runde, wie auf dem Zettel: 3, 4, 5, … 12 (K). */
+/** Karten pro Runde, wie auf dem Zettel: 3, 4, 5, … 13 (K). */
 export const CARDS_PER_ROUND = [
   "3",
   "4",
@@ -29,7 +29,7 @@ export const CARDS_PER_ROUND = [
   "10",
   "11 (J)",
   "12 (Q)",
-  "12 (K)",
+  "13 (K)",
 ] as const;
 
 export const TOTAL_ROUNDS = CARDS_PER_ROUND.length;

@@ -133,7 +133,7 @@ export default function GameView({ game, onChange, onFinish, onNewGame }: Props)
       <header className="flex items-center justify-between gap-2 pt-1">
         <div>
           <h1 className="text-xl font-bold leading-tight">Five Crowns</h1>
-          <p className="text-xs text-stone-500">
+          <p className="text-xs font-medium text-stone-900 dark:text-stone-100">
             Runde {activeRound} von {TOTAL_ROUNDS} · {CARDS_PER_ROUND[activeRound - 1]} Karten
           </p>
         </div>
@@ -159,29 +159,25 @@ export default function GameView({ game, onChange, onFinish, onNewGame }: Props)
       </header>
 
       {entry ? (
-        <section className="mt-4 rounded-3xl border border-stone-200 bg-white p-4 shadow-sm dark:border-stone-800 dark:bg-stone-900">
-          <p className="text-xs font-semibold uppercase tracking-wide text-amber-600 dark:text-amber-400">
-            Jetzt dran
-          </p>
-          <div className="mt-1 flex items-center gap-3">
+        <section className="mt-3 rounded-2xl border border-stone-200 bg-white px-3 py-2.5 shadow-sm dark:border-stone-800 dark:bg-stone-900">
+          <div className="flex items-center gap-3">
             <div
-              className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-lg font-bold text-white ${colorFor(players, entry.player.id)}`}
+              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-base font-bold text-white ${colorFor(players, entry.player.id)}`}
               aria-hidden
             >
               {initials(entry.player.name)}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-3xl font-bold leading-tight">{entry.player.name}</p>
-              <p className="mt-0.5 truncate text-sm text-stone-500">
+              <p className="text-[10px] font-bold uppercase leading-tight tracking-wide text-amber-600 dark:text-amber-400">
+                Jetzt dran
+              </p>
+              <p className="truncate text-2xl font-bold leading-tight">{entry.player.name}</p>
+              <p className="truncate text-xs font-medium">
                 {isRoundStart && N > 1
                   ? `beginnt Runde ${entry.round}`
                   : `Runde ${entry.round} · ${CARDS_PER_ROUND[entry.round - 1]} Karten`}
               </p>
             </div>
-          </div>
-          <div className="mt-3 flex items-baseline justify-between gap-3 rounded-2xl bg-stone-100 px-4 py-2.5 dark:bg-stone-800">
-            <span className="text-sm text-stone-500">Gesamtpunkte</span>
-            <span className="text-2xl font-bold tabular-nums">{sums[entry.player.id] ?? 0}</span>
           </div>
         </section>
       ) : (
@@ -190,7 +186,7 @@ export default function GameView({ game, onChange, onFinish, onNewGame }: Props)
             Alle Runden gespielt
           </p>
           <h2 className="mt-1 text-2xl font-bold">Auswertung</h2>
-          <p className="mt-1 text-sm text-stone-600 dark:text-stone-300">
+          <p className="mt-1 text-sm text-stone-900 dark:text-stone-100">
             {winners.length === 1
               ? `${players.find((p) => p.id === winners[0])?.name} hat die wenigsten Punkte.`
               : "Mehrere Spieler stehen gleichauf."}
@@ -206,7 +202,7 @@ export default function GameView({ game, onChange, onFinish, onNewGame }: Props)
       )}
 
       <section className="mt-5">
-        <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-stone-500">
+        <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-stone-900 dark:text-stone-100">
           Zettel
         </h2>
         <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
@@ -242,7 +238,7 @@ export default function GameView({ game, onChange, onFinish, onNewGame }: Props)
                         )}
                       </span>
                     </td>
-                    <td className="whitespace-nowrap px-2 py-2 text-stone-500">{row.cards}</td>
+                    <td className="whitespace-nowrap px-2 py-2 font-medium text-stone-900 dark:text-stone-100">{row.cards}</td>
                     {players.map((p) => {
                       const value = row.scores[p.id];
                       const index = entryIndexFor(game, row.round, p.id);
@@ -265,7 +261,7 @@ export default function GameView({ game, onChange, onFinish, onNewGame }: Props)
                               {value}
                             </button>
                           ) : (
-                            <span className="block px-2 py-1 text-stone-300 dark:text-stone-700">
+                            <span className="block px-2 py-1 text-stone-900/25 dark:text-stone-100/25">
                               ·
                             </span>
                           )}
@@ -290,7 +286,7 @@ export default function GameView({ game, onChange, onFinish, onNewGame }: Props)
             </tfoot>
           </table>
         </div>
-        <p className="mt-2 text-xs text-stone-500">Zahl antippen, um sie zu korrigieren.</p>
+        <p className="mt-2 text-xs text-stone-900 dark:text-stone-100">Zahl antippen, um sie zu korrigieren.</p>
       </section>
 
       <button
@@ -313,7 +309,7 @@ export default function GameView({ game, onChange, onFinish, onNewGame }: Props)
             <div className="mb-2 flex items-center justify-between gap-2">
               <label
                 htmlFor="score-input"
-                className="truncate text-sm font-medium text-stone-600 dark:text-stone-300"
+                className="truncate text-sm font-semibold text-stone-900 dark:text-stone-100"
               >
                 {editing !== null && editPlayer
                   ? `Korrektur: ${editPlayer.name} (Runde ${Math.floor(editing / N) + 1})`
@@ -323,7 +319,7 @@ export default function GameView({ game, onChange, onFinish, onNewGame }: Props)
                 <button
                   type="button"
                   onClick={cancelEditing}
-                  className="shrink-0 text-sm font-medium text-stone-500 underline"
+                  className="shrink-0 text-sm font-medium text-stone-900 underline dark:text-stone-100"
                 >
                   Abbrechen
                 </button>
@@ -380,7 +376,7 @@ export default function GameView({ game, onChange, onFinish, onNewGame }: Props)
               <button
                 type="button"
                 onClick={() => setSheetOpen(false)}
-                className="rounded-lg px-3 py-1 text-sm font-semibold text-stone-500"
+                className="rounded-lg px-3 py-1 text-sm font-semibold text-stone-900 dark:text-stone-100"
               >
                 Schließen
               </button>

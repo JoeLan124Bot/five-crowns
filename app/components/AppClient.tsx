@@ -65,7 +65,7 @@ export default function AppClient() {
   if (!state.ready) {
     return (
       <main className="mx-auto flex min-h-dvh max-w-md items-center justify-center p-6">
-        <p className="text-sm text-stone-500">Lade …</p>
+        <p className="text-sm text-stone-900 dark:text-stone-100">Lade …</p>
       </main>
     );
   }
