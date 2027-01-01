@@ -159,26 +159,18 @@ export default function GameView({ game, onChange, onFinish, onNewGame }: Props)
       </header>
 
       {entry ? (
-        <section className="mt-3 rounded-2xl border border-stone-200 bg-white px-3 py-2.5 shadow-sm dark:border-stone-800 dark:bg-stone-900">
-          <div className="flex items-center gap-3">
-            <div
-              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-base font-bold text-white ${colorFor(players, entry.player.id)}`}
-              aria-hidden
-            >
-              {initials(entry.player.name)}
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-bold uppercase leading-tight tracking-wide text-amber-600 dark:text-amber-400">
-                Jetzt dran
-              </p>
-              <p className="truncate text-2xl font-bold leading-tight">{entry.player.name}</p>
-              <p className="truncate text-xs font-medium">
-                {isRoundStart && N > 1
-                  ? `beginnt Runde ${entry.round}`
-                  : `Runde ${entry.round} · ${CARDS_PER_ROUND[entry.round - 1]} Karten`}
-              </p>
-            </div>
-          </div>
+        <section className="mt-2 flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 py-2 shadow-sm dark:border-stone-800 dark:bg-stone-900">
+          <span
+            className="shrink-0 text-[11px] font-bold uppercase tracking-wide text-amber-600 dark:text-amber-400"
+          >
+            Jetzt dran
+          </span>
+          <span className="truncate text-xl font-bold leading-none">{entry.player.name}</span>
+          <span className="ml-auto shrink-0 truncate pl-2 text-xs font-medium">
+            {isRoundStart && N > 1
+              ? `beginnt Runde ${entry.round}`
+              : `Runde ${entry.round} · ${CARDS_PER_ROUND[entry.round - 1]} Karten`}
+          </span>
         </section>
       ) : (
         <section className="mt-4 rounded-3xl border border-emerald-300 bg-emerald-50 p-5 dark:border-emerald-500/40 dark:bg-emerald-500/10">
@@ -201,10 +193,7 @@ export default function GameView({ game, onChange, onFinish, onNewGame }: Props)
         </section>
       )}
 
-      <section className="mt-5">
-        <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-stone-900 dark:text-stone-100">
-          Zettel
-        </h2>
+      <section className="mt-3">
         <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
           <table className="w-full border-collapse text-sm">
             <thead>
