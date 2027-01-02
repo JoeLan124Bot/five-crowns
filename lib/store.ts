@@ -7,7 +7,7 @@ import {
 } from "./game";
 import { clearGame, loadGame, loadPlayers, saveGame, savePlayers } from "./storage";
 
-export type View = "setup" | "game" | "summary";
+export type View = "setup" | "game" | "summary" | "history";
 
 export type AppState = {
   ready: boolean;

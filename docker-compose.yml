@@ -7,3 +7,9 @@ services:
     environment:
       NODE_ENV: production
       NEXT_TELEMETRY_DISABLED: "1"
+      FIVE_CROWNS_DB: /app/data/five-crowns.db
+    volumes:
+      - fc-data:/app/data
+
+volumes:
+  fc-data:

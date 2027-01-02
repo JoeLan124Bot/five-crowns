@@ -4,7 +4,9 @@ import { useCallback, useState, useSyncExternalStore } from "react";
 import SetupView from "@/app/components/SetupView";
 import GameView from "@/app/components/GameView";
 import SummaryView from "@/app/components/SummaryView";
-import type { GameState, Player } from "@/lib/game";
+import HistoryView from "@/app/components/HistoryView";
+import { totals, type GameState, type Player } from "@/lib/game";
+import { saveGameToHistory } from "@/lib/history";
 import {
   clearCurrentGame,
   getServerSnapshot,
@@ -29,6 +31,8 @@ export default function AppClient() {
    * Ansicht – damit springt die App nicht unter den Fingern weg.
    */
   const [nav, setNav] = useState<View | null>(null);
+  /** Zähler: löst ein Neuladen der Historie nach dem Speichern aus. */
+  const [historyNonce, setHistoryNonce] = useState(0);
 
   const game = state.game;
   const view = nav ?? initialView(game);
@@ -46,8 +50,20 @@ export default function AppClient() {
     (next: GameState) => {
       const wasFinished = game?.finished ?? false;
       writeGame(next);
-      // Letzter Eintrag der 11. Runde: direkt zur Auswertung.
-      if (next.finished && !wasFinished) setNav("summary");
+      if (next.finished && !wasFinished) {
+        // Letzter Eintrag der 11. Runde: direkt zur Auswertung.
+        setNav("summary");
+      }
+      if (next.finished) {
+        // Nur Gesamtpunkte pro Name landen in der Historie.
+        const sums = totals(next);
+        void saveGameToHistory(
+          next.id,
+          next.players.map((p) => ({ name: p.name, total: sums[p.id] ?? 0 })),
+        ).then((gameNo) => {
+          if (gameNo !== null) setHistoryNonce((n) => n + 1);
+        });
+      }
     },
     [game],
   );
@@ -71,7 +87,7 @@ export default function AppClient() {
   }
 
   return (
-    <main className="mx-auto min-h-dvh w-full max-w-md px-4 pt-5 pb-44">
+    <main className="mx-auto min-h-dvh w-full max-w-md px-4 pt-5 pb-44 lg:max-w-5xl lg:px-8 lg:pb-10">
       {view === "setup" && (
         <SetupView
           players={state.players}
@@ -79,6 +95,7 @@ export default function AppClient() {
           onStart={onStart}
           hasGame={!!game && !game.finished}
           onResume={() => setNav("game")}
+          onHistory={() => setNav("history")}
         />
       )}
       {view === "game" && game && (
@@ -95,6 +112,12 @@ export default function AppClient() {
           onBack={() => setNav(game.finished ? "summary" : "game")}
           onReopen={() => onReopen(game)}
           onNewGame={onNewGame}
+        />
+      )}
+      {view === "history" && (
+        <HistoryView
+          refreshKey={historyNonce}
+          onBack={() => setNav(game ? initialView(game) : "setup")}
         />
       )}
     </main>

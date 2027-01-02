@@ -19,10 +19,15 @@ Gesamtstand.
   mit Platzierung (niedrigste Punktzahl gewinnt) und Rundenübersicht.
 - **Rundenstart:** Runde 1 beginnt die gewählte Person, danach wandert der Start
   jede Runde einen Spieler weiter (2 Spieler → abwechselnd, 3 → reihum).
-- **Offline/Reload-fest:** laufende Partie und Namen liegen im localStorage;
-  ein Reload mitten im Spiel bringt euch genau dorthin zurück.
-- Kein Konto, kein Backend, keine Daten verlassen das Gerät. Dark Mode und
-  Safe-Area (iPhone) sind dabei.
+- **Historie:** jedes beendete Spiel landet in einer kleinen SQLite-Datenbank
+  (nur laufende Spielnummer, Spielername, Gesamtpunkte) und ist über
+  „Historie“ abrufbar.
+- **Große Bildschirme:** ab Breite `lg` (1024 px) liegt die Punkte-Eingabe
+  rechts neben dem Zettel statt unten – auf dem Handy bleibt sie als Leiste
+  am unteren Rand.
+- **Reload-fest:** laufende Partie und Namen liegen im localStorage, die
+  Historie im SQLite-File.
+- Kein Konto, kein Cloud-Dienst. Dark Mode und Safe-Area (iPhone) sind dabei.
 
 ## Entwicklung
 
@@ -47,8 +52,11 @@ Vitest, Playwright nur als lokales Prüfskript.
 | `app/components/SetupView.tsx` | Vorbereitung: Namen + wer beginnt |
 | `app/components/GameView.tsx` | Spielansicht: „dran“, Zettel, Eingabe, Stand |
 | `app/components/SummaryView.tsx` | Auswertung: Platzierung + Runden |
-| `tests/game.test.ts` | Unit-Tests der Spiellogik |
-| `scripts/shots.mjs`, `scripts/flows.mjs` | Browser-Smoke-Tests (Playwright) |
+| `app/components/HistoryView.tsx` | Liste der gespielten Partien (aus SQLite) |
+| `app/api/games/route.ts` | `GET`/`POST` für die Spielhistorie |
+| `lib/db.ts` | SQLite (Node-eingebautes `node:sqlite`), eine Tabelle `games` |
+| `tests/game.test.ts`, `tests/db.test.ts` | Unit-Tests: Spiellogik + Historie |
+| `scripts/shots.mjs`, `scripts/flows.mjs`, `scripts/layout.mjs` | Browser-Smoke-Tests (Playwright) |
 
 ## Regeln, die die App abbildet
 
@@ -62,14 +70,28 @@ Vitest, Playwright nur als lokales Prüfskript.
 ## Deployment
 
 **Coolify / Docker Compose:** Repo importieren, Compose-Datei nutzen, Domain
-auf Port 3000 zeigen lassen – fertig. Ohne Datenbank, ohne Volume.
+auf Port 3000 zeigen lassen – fertig.
 
 ```bash
 docker compose up -d --build
 ```
 
-Die App ist eine rein statische Client-Anwendung; es wird nur der
-Next.js-Server gebraucht.
+Wichtig für die Historie: Das Volume `fc-data` auf `/app/data` (in der
+`docker-compose.yml` schon eingetragen) muss bleiben, sonst sind die
+gespielten Partien beim nächsten Deploy weg. Ohne das Volume läuft die App
+weiter, die Historie ist dann nur leer.
+
+Datenbank: eine Tabelle `games` im File `data/five-crowns.db`
+(`FIVE_CROWNS_DB` überschreibt den Pfad):
+
+| Spalte | Bedeutung |
+| --- | --- |
+| `game_no` | laufende Spielnummer (1, 2, 3, …) |
+| `player_name` | Name des Spielers |
+| `total` | Gesamtpunkte dieses Spielers am Spielende |
+| `client_key` | ID der Partie – verhindert Doppel-Einträge bei Reload/Korrektur |
+
+Ein Eintrag pro Spieler und Partie, keine Runden-Zwischenstände.
 
 ## Browser-Smoke-Tests (optional)
 
@@ -81,6 +103,7 @@ npm install -D playwright && npx playwright install chromium
 npm start &                      # App auf Port 3000
 node scripts/shots.mjs http://127.0.0.1:3000
 node scripts/flows.mjs http://127.0.0.1:3000
+node scripts/layout.mjs http://127.0.0.1:3000   # Desktop 1440×900 + Historie
 ```
 
 Screenshots landen in `/tmp/fc-shots` (`SHOT_DIR` überschreibt das).

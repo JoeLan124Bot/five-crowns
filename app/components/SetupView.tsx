@@ -9,6 +9,7 @@ type Props = {
   onStart: (selected: Player[], starterId: string) => void;
   hasGame: boolean;
   onResume: () => void;
+  onHistory: () => void;
 };
 
 /** Vorauswahl: die zuletzt gespeicherten Namen (z. B. Daniela & Johannes). */
@@ -22,6 +23,7 @@ export default function SetupView({
   onStart,
   hasGame,
   onResume,
+  onHistory,
 }: Props) {
   const [selected, setSelected] = useState<string[]>(() => initialSelection(players));
   const [starterId, setStarterId] = useState<string>(() => players[0]?.id ?? "");
@@ -84,10 +86,19 @@ export default function SetupView({
   }
 
   return (
-    <div className="space-y-6">
-      <header className="pt-2">
-        <h1 className="text-3xl font-bold tracking-tight">Five Crowns</h1>
-        <p className="mt-1 text-sm text-stone-900 dark:text-stone-100">Punkteblock für unterwegs</p>
+    <div className="space-y-6 lg:mx-auto lg:max-w-md lg:pt-4">
+      <header className="flex items-start justify-between gap-3 pt-2">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">Five Crowns</h1>
+          <p className="mt-1 text-sm text-stone-900 dark:text-stone-100">Punkteblock für unterwegs</p>
+        </div>
+        <button
+          type="button"
+          onClick={onHistory}
+          className="shrink-0 rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm font-semibold active:scale-95 dark:border-stone-700 dark:bg-stone-900"
+        >
+          Historie
+        </button>
       </header>
 
       {hasGame && (

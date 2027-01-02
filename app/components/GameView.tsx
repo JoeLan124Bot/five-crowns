@@ -129,8 +129,9 @@ export default function GameView({ game, onChange, onFinish, onNewGame }: Props)
   const isRoundStart = !!entry && entry.entryIndex % N === 0;
 
   return (
-    <>
-      <header className="flex items-center justify-between gap-2 pt-1">
+    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-6">
+      <div className="min-w-0 lg:col-start-1">
+      <header className="flex items-center justify-between gap-2 pt-1 lg:pt-0">
         <div>
           <h1 className="text-xl font-bold leading-tight">Five Crowns</h1>
           <p className="text-xs font-medium text-stone-900 dark:text-stone-100">
@@ -286,24 +287,47 @@ export default function GameView({ game, onChange, onFinish, onNewGame }: Props)
         Gesamtstand & Auswertung
       </button>
 
+      {!entry && (
+        <p className="mt-4 rounded-2xl border border-stone-300 bg-white px-4 py-3 text-sm font-medium dark:border-stone-700 dark:bg-stone-900">
+          Alle Runden eingetragen – oben geht&apos;s zur Auswertung.
+        </p>
+      )}
+      </div>
+
       {entry && (
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            submit();
-          }}
-          className="safe-bottom fixed inset-x-0 bottom-0 z-20 border-t border-stone-200 bg-white/95 px-4 pt-3 backdrop-blur dark:border-stone-800 dark:bg-stone-950/95"
+        <aside
+          aria-label="Punkte eingeben"
+          className="safe-bottom fixed inset-x-0 bottom-0 z-20 border-t border-stone-200 bg-white/95 px-4 pt-3 backdrop-blur dark:border-stone-800 dark:bg-stone-950/95 lg:sticky lg:inset-x-auto lg:top-5 lg:col-start-2 lg:row-start-1 lg:block lg:rounded-2xl lg:border lg:border-stone-200 lg:bg-white lg:p-4 lg:pb-4 lg:shadow-sm lg:backdrop-blur-none dark:lg:border-stone-800 dark:lg:bg-stone-900"
         >
-          <div className="mx-auto max-w-md">
-            <div className="mb-2 flex items-center justify-between gap-2">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              submit();
+            }}
+            className="mx-auto max-w-md lg:max-w-none"
+          >
+            <div className="mb-2 flex items-start justify-between gap-2">
               <label
                 htmlFor="score-input"
-                className="truncate text-sm font-semibold text-stone-900 dark:text-stone-100"
+                className="block min-w-0 truncate text-sm font-semibold text-stone-900 dark:text-stone-100 lg:hidden"
               >
                 {editing !== null && editPlayer
                   ? `Korrektur: ${editPlayer.name} (Runde ${Math.floor(editing / N) + 1})`
                   : `Punkte für ${entry.player.name} (Runde ${entry.round})`}
               </label>
+              <div className="hidden min-w-0 lg:block">
+                <p className="text-[11px] font-bold uppercase tracking-wide text-amber-600 dark:text-amber-400">
+                  {editing !== null ? "Korrektur" : "Jetzt dran"}
+                </p>
+                <p className="truncate text-2xl font-bold leading-tight">
+                  {editing !== null && editPlayer ? editPlayer.name : entry.player.name}
+                </p>
+                <p className="truncate text-xs font-medium">
+                  {editing !== null
+                    ? `Runde ${Math.floor(editing / N) + 1}`
+                    : `Runde ${entry.round} · ${CARDS_PER_ROUND[entry.round - 1]} Karten`}
+                </p>
+              </div>
               {editing !== null && (
                 <button
                   type="button"
@@ -314,7 +338,7 @@ export default function GameView({ game, onChange, onFinish, onNewGame }: Props)
                 </button>
               )}
             </div>
-            <div className="flex gap-2">
+            <div className="flex gap-2 lg:flex-col">
               <input
                 id="score-input"
                 ref={inputRef}
@@ -329,11 +353,11 @@ export default function GameView({ game, onChange, onFinish, onNewGame }: Props)
                 aria-label="Punkte"
                 aria-invalid={!!error}
                 autoFocus
-                className="min-w-0 flex-1 rounded-2xl border-2 border-stone-300 bg-white px-4 py-3 text-center text-3xl font-bold tabular-nums outline-none focus:border-amber-500 dark:border-stone-700 dark:bg-stone-900"
+                className="min-w-0 flex-1 rounded-2xl border-2 border-stone-300 bg-white px-4 py-3 text-center text-3xl font-bold tabular-nums outline-none focus:border-amber-500 dark:border-stone-700 dark:bg-stone-900 lg:w-full lg:flex-none"
               />
               <button
                 type="submit"
-                className="shrink-0 rounded-2xl bg-amber-500 px-4 py-3 text-base font-bold text-white active:scale-95"
+                className="shrink-0 rounded-2xl bg-amber-500 px-4 py-3 text-base font-bold text-white active:scale-95 lg:w-full"
               >
                 {editing !== null ? "Übernehmen" : "Eintragen"}
               </button>
@@ -341,8 +365,11 @@ export default function GameView({ game, onChange, onFinish, onNewGame }: Props)
             {error && (
               <p className="mt-2 text-sm font-medium text-rose-600 dark:text-rose-400">{error}</p>
             )}
-          </div>
-        </form>
+            <p className="mt-3 hidden text-xs font-medium lg:block">
+              Zahlen eintippen oder in der Tabelle antippen, um zu korrigieren.
+            </p>
+          </form>
+        </aside>
       )}
 
       {sheetOpen && (
@@ -406,6 +433,6 @@ export default function GameView({ game, onChange, onFinish, onNewGame }: Props)
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 }

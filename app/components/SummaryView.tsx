@@ -33,7 +33,7 @@ export default function SummaryView({ game, onBack, onReopen, onNewGame }: Props
     }, {});
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 lg:mx-auto lg:max-w-md lg:pt-4">
       <header className="flex items-center justify-between pt-1">
         <h1 className="text-xl font-bold">Auswertung</h1>
         <button
